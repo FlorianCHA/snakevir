@@ -78,6 +78,7 @@ def __run(config, add_option):
     Run the snbakevir workflow.
     """
     path_snakevir = Path(__file__).resolve().parent.parent
+    print(path_snakevir)
     verif_config(config)
     add_option = " ".join(add_option)
     cmd = f"snakemake  -s {path_snakevir}/snakefile --configfile {config} --profile {path_snakevir}/install_files/profile/slurm --cluster-config {path_snakevir}/install_files/cluster.yaml --show-failed-logs {add_option}"

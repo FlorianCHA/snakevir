@@ -70,9 +70,13 @@ rule Index_Assembly:
     input:
         assembly = rules.Merge_Mega_cap_Viral_contigs.output.final_assembly
     output:
-        index = f"{output_directory}/02_assembly_results/{RUN}_viral_contigs_assembly_results.fa.bwt"
+        index = f"{output_directory}/02_assembly_results/{RUN}_viral_contigs_assembly_results.fa.1.bt2"
     envmodules: config['module_file']
     shell:
         """
-        bwa index {input.assembly} > {output.index}
+        bowtie2-build {input.assembly} {input.assembly} 
         """
+
+
+
+
